@@ -1,0 +1,67 @@
+
+<html>
+<head>
+    <title>Quiz Result</title>
+
+    <style>
+        body {
+            background-color: blueviolet;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .quiz-box {
+            background-color: white;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 50%;
+        }
+
+        .result {
+            color: darkblue;
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+
+        <h1>Quiz Result</h1>
+
+        <div class="result">
+            Your Score: {{ score }}/10
+        </div>
+
+        {% if score >= 9 %}
+            <div class="result">Excellent</div>
+
+        {% elif score >= 7 %}
+            <div class="result">Good</div>
+
+        {% elif score >= 5 %}
+            <div class="result">Average</div>
+
+        {% else %}
+            <div class="result">Poor</div>
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'quiz' %}"
+           style="text-decoration:none;
+           padding:10px;
+           background-color:#28a745;
+           color:white;
+           border-radius:5px;">
+           Retake Quiz
+        </a>
+
+    </div>
+
+</body>
+</html>
